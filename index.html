@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>កម្មវិធីគណនានិទ្ទេសបាក់ឌុបស្វ័យប្រវត្តិ</title>
+    <!-- ភ្ជាប់ពុម្ភអក្សរ Kantumruy Pro ពី Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #1b4332;
+            --secondary-color: #2d6a4f;
+            --accent-color: #52b788;
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-main: #2b2d42;
+            --text-muted: #6c757d;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Kantumruy Pro', 'Siemreap', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            max-width: 720px;
+            width: 100%;
+        }
+
+        .header-title {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 26px;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .track-card {
+            background: #e8f5e9;
+            border-left: 5px solid var(--secondary-color);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .track-card label {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 16px;
+        }
+
+        .track-card select {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 1.5px solid var(--secondary-color);
+            background-color: white;
+            color: var(--primary-color);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .subject-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 12px 10px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .subject-row {
+            display: flex;
+            align-items: center;
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+        }
+
+        .subject-row:hover {
+            background-color: #f8fafc;
+        }
+
+        .sub-name {
+            flex: 2.5;
+            font-weight: 500;
+            color: var(--text-main);
+            font-size: 15px;
+        }
+
+        .sub-input {
+            flex: 1.5;
+            display: flex;
+            gap: 10px;
+        }
+
+        .sub-input input {
+            width: 100%;
+            padding: 10px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .sub-input input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 4px 12px rgba(45, 106, 79, 0.2);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-color);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        /* ប្រអប់បង្ហាញលទ្ធផល */
+        .result-box {
+            margin-top: 35px;
+            padding: 25px;
+            border-radius: 12px;
+            background-color: #ffffff;
+            border: 1px solid #b7e4c7;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-title {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .result-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--secondary-color);
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin-top: 10px;
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .summary-table th {
+            background-color: var(--primary-color);
+        }
+
+        .summary-table td {
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .motivation-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 5px solid #27ae60;
+            border-radius: 8px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 class="header-title">គណនានិទ្ទេសបាក់ឌុបស្វ័យប្រវត្តិ</h2>
+    
+    <div class="track-card">
+        <label for="track">ជ្រើសរើសថ្នាក់សិក្សា៖</label>
+        <select id="track" onchange="renderSubjects()">
+            <option value="science">ថ្នាក់វិទ្យាសាស្ត្រ (Real Science)</option>
+            <option value="social">ថ្នាក់វិទ្យាសាស្ត្រសង្គម (Social Science)</option>
+        </select>
+    </div>
+
+    <div class="subject-header">
+        <span style="flex: 2.5;">មុខវិជ្ជា (ពិន្ទុអតិបរមា)</span>
+        <span style="flex: 1.5; text-align: center;">ពិន្ទុ Min / Max</span>
+    </div>
+
+    <div id="subjectsContainer"></div>
+
+    <button class="btn-submit" onclick="calculateAll()">គណនាលទ្ធផល</button>
+
+    <!-- ផ្នែកបង្ហាញលទ្ធផល -->
+    <div id="resultBox" class="result-box">
+        <div class="result-title">របាយការណ៍លទ្ធផលនៃការគណនា</div>
+
+        <div class="section-subtitle">១. និទ្ទេសតាមមុខវិជ្ជានីមួយៗ</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="text-align: left;">មុខវិជ្ជា</th>
+                    <th style="text-align: center;">ចន្លោះពិន្ទុ (Min - Max)</th>
+                    <th style="text-align: center;">និទ្ទេសរំកិល</th>
+                </tr>
+            </thead>
+            <tbody id="subjectResultsBody"></tbody>
+        </table>
+
+        <div class="section-subtitle">២. និទ្ទេសរួមសរុប</div>
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>កម្រិត</th>
+                    <th>ពិន្ទុសរុប</th>
+                    <th>និទ្ទេសរួម</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>ទាបបំផុត (Min)</b></td>
+                    <td><span id="minTotal">0</span> / 475</td>
+                    <td><b id="minGrade" style="color: #d90429;">-</b></td>
+                </tr>
+                <tr style="background-color: #f1f9f5;">
+                    <td><b>មធ្យម (Average)</b></td>
+                    <td><span id="avgTotal">0</span> / 475</td>
+                    <td><b id="avgGrade" style="color: #27ae60;">-</b></td>
+                </tr>
+                <tr>
+                    <td><b>ខ្ពស់បំផុត (Max)</b></td>
+                    <td><span id="maxTotal">0</span> / 475</td>
+                    <td><b id="maxGrade" style="color: #2980b9;">-</b></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div id="motivationMsg" class="motivation-box"></div>
+    </div>
+</div>
+
+<script>
+    const subjectsData = {
+        science: [
+            { id: 's1', name: '១. អក្សរសាស្ត្រខ្មែរ', max: 75, e: 37.5, d: 45, c: 52.5, b: 60, a: 67.5 },
+            { id: 's2', name: '២. គណិតវិទ្យា', max: 125, e: 62.5, d: 75, c: 87.5, b: 100, a: 112.5 },
+            { id: 's3', name: '៣. ជីវវិទ្យា', max: 75, e: 37.5, d: 45, c: 52.5, b: 60, a: 67.5 },
+            { id: 's4', name: '៤. ប្រវត្តិវិទ្យា', max: 50, e: 25, d: 30, c: 35, b: 40, a: 45 },
+            { id: 's5', name: '៥. គីមីវិទ្យា', max: 75, e: 37.5, d: 45, c: 52.5, b: 60, a: 67.5 },
+            { id: 's6', name: '៦. រូបវិទ្យា', max: 75, e: 37.5, d: 45, c: 52.5, b: 60, a: 67.5 },
+            { id: 's7', name: '៧. ភាសាបរទេស', max: 50, e: 25, d: 30, c: 35, b: 40, a: 45 }
+        ],
+        social: [
+            { id: 'so1', name: '១. អក្សរសាស្ត្រខ្មែរ', max: 125, e: 62.5, d: 75, c: 87.5, b: 100, a: 112.5 },
+            { id: 'so2', name: '២. គណិតវិទ្យា', max: 75, e: 37.5, d: 45, c: 52.5, b: 60, a: 67.5 },
+            { id: 'so3', name: '៣. ផែនដី និងបរិស្ថានវិទ្យា', max: 50, e: 25, d: 30, c: 35, b: 40, a: 45 },
+            { id: 'so4', name: '៤. ប្រវត្តិវិទ្យា', max: 75, e: 37.5, d: 45, c: 52.5, b: 60, a: 67.5 },
+            { id: 'so5', name: '៥. ភូមិវិទ្យា', max: 75, e: 37.5, d: 45, c: 52.5, b: 60, a: 67.5 },
+            { id: 'so6', name: '៦. សីលធម៌-ពលរដ្ឋវិទ្យា', max: 75, e: 37.5, d: 45, c: 52.5, b: 60, a: 67.5 },
+            { id: 'so7', name: '៧. ភាសាបរទេស', max: 50, e: 25, d: 30, c: 35, b: 40, a: 45 }
+        ]
+    };
+
+    function renderSubjects() {
+        const track = document.getElementById('track').value;
+        const container = document.getElementById('subjectsContainer');
+        const list = subjectsData[track];
+        
+        container.innerHTML = '';
+        list.forEach(sub => {
+            container.innerHTML += `
+                <div class="subject-row">
+                    <span class="sub-name">${sub.name} (អតិ. ${sub.max})</span>
+                    <div class="sub-input">
+                        <input type="number" id="${sub.id}_min" placeholder="Min" max="${sub.max}" min="0" step="any">
+                        <input type="number" id="${sub.id}_max" placeholder="Max" max="${sub.max}" min="0" step="any">
+                    </div>
+                </div>
+            `;
+        });
+        document.getElementById('resultBox').style.display = "none";
+    }
+
+    function getSubjectGrade(score, sub) {
+        if (score >= sub.a) return "A";
+        if (score >= sub.b) return "B";
+        if (score >= sub.c) return "C";
+        if (score >= sub.d) return "D";
+        if (score >= sub.e) return "E";
+        return "F";
+    }
+
+    function getOverallGrade(total, track) {
+        if (track === 'science') {
+            if (total >= 428) return "A";
+            if (total >= 380) return "B";
+            if (total >= 333) return "C";
+            if (total >= 285) return "D";
+            if (total >= 237.5) return "E";
+            return "F";
+        } else {
+            if (total >= 427.5) return "A";
+            if (total >= 380) return "B";
+            if (total >= 332.5) return "C";
+            if (total >= 285) return "D";
+            if (total >= 237.5) return "E";
+            return "F";
+        }
+    }
+
+    function getMotivationText(avgGrade, maxGrade) {
+        if (avgGrade === "A" || maxGrade === "A") {
+            return "🌟 <b>អបអរសាទរយ៉ាងក្រៃលែង!</b> អ្នកមានលទ្ធភាពខ្ពស់ក្នុងការទទួលបាន <b>និទ្ទេស A</b>! នេះជាផ្លែផ្កានៃការខិតខំប្រឹងប្រែង និងការតស៊ូយ៉ាងស្មោះស្ម័គ្ររបស់អ្នក។ សូមបន្តរក្សាទំនុកចិត្តដើម្បីទទួលបានជោគជ័យដ៏ត្រចះត្រចង់នេះ!";
+        } else if (avgGrade === "B" || avgGrade === "C") {
+            return "👏 <b>ធ្វើបានល្អណាស់!</b> លទ្ធផលរបស់អ្នកស្ថិតក្នុងកម្រិតល្អប្រសើរ (<b>និទ្ទេស B / C</b>)។ ការខិតខំប្រឹងប្រែងរបស់អ្នកបានបង្ហាញលទ្ធផលយ៉ាងច្បាស់។ ប្រសិនបើបន្ថែមការផ្ទៀងផ្ទាត់បន្តិចបន្តួចទៀត អ្នកអាចនឹងហក់ឡើងទៅកាន់និទ្ទេសខ្ពស់ជាងនេះ!";
+        } else if (avgGrade === "D" || avgGrade === "E") {
+            return "💪 <b>កុំបោះបង់!</b> អ្នកមានឱកាសប្រឡងជាប់ខ្ពស់ (<b>និទ្ទេស D / E</b>)។ ការខិតខំប្រឹងប្រែងជារៀងរាល់ថ្ងៃរបស់អ្នកមិនឥតប្រយោជន៍ឡើយ។ សូមជឿជាក់លើខ្លួនឯង និងបន្តរំលឹកមេរៀនបន្ថែមទៀត!";
+        } else {
+            return "❤️ <b>កុំទាន់អស់សង្ឃឹម!</b> ពិន្ទុដែលអ្នកគិតថាទទួលបាននេះគ្រាន់តែជាការស្មានប៉ុណោះ។ សូមប្រើប្រាស់ពេលវេលាដែលនៅសល់ដើម្បីពង្រឹងចំណុចខ្វះខាត។ ភាពអត់ធ្មត់ និងការព្យាយាមជានិច្ច នឹងនាំអ្នកទៅកាន់ជោគជ័យ!";
+        }
+    }
+
+    function calculateAll() {
+        const track = document.getElementById('track').value;
+        const list = subjectsData[track];
+        let minTotal = 0, maxTotal = 0;
+        let hasError = false;
+        let rowsHtml = '';
+
+        list.forEach(sub => {
+            const minInput = document.getElementById(`${sub.id}_min`).value;
+            const maxInput = document.getElementById(`${sub.id}_max`).value;
+
+            if (minInput !== "" && maxInput !== "") {
+                const minScore = parseFloat(minInput);
+                const maxScore = parseFloat(maxInput);
+
+                if (minScore < 0 || minScore > sub.max || maxScore < 0 || maxScore > sub.max || minScore > maxScore) {
+                    hasError = true;
+                } else {
+                    minTotal += minScore;
+                    maxTotal += maxScore;
+
+                    const minGrade = getSubjectGrade(minScore, sub);
+                    const maxGrade = getSubjectGrade(maxScore, sub);
+                    const gradeStr = (minGrade === maxGrade) ? minGrade : `${minGrade} - ${maxGrade}`;
+
+                    rowsHtml += `
+                        <tr>
+                            <td style="text-align: left; padding: 12px; border-bottom: 1px solid var(--border-color);">${sub.name}</td>
+                            <td style="text-align: center; padding: 12px; border-bottom: 1px solid var(--border-color);">${minScore} - ${maxScore}</td>
+                            <td style="text-align: center; padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: bold; color: #d90429;">${gradeStr}</td>
+                        </tr>
+                    `;
+                }
+            } else {
+                hasError = true;
+            }
+        });
+
+        if (hasError) {
+            alert("សូមបញ្ចូលពិន្ទុ Min និង Max ឱ្យបានត្រឹមត្រូវគ្រប់មុខវិជ្ជា! (Min មិនអាចធំជាង Max ឬលើសពិន្ទុអតិបរមាទេ)");
+            return;
+        }
+
+        const avgTotal = (minTotal + maxTotal) / 2;
+        const minGradeRes = getOverallGrade(minTotal, track);
+        const avgGradeRes = getOverallGrade(avgTotal, track);
+        const maxGradeRes = getOverallGrade(maxTotal, track);
+
+        document.getElementById('subjectResultsBody').innerHTML = rowsHtml;
+        document.getElementById('minTotal').innerText = minTotal.toFixed(2);
+        document.getElementById('avgTotal').innerText = avgTotal.toFixed(2);
+        document.getElementById('maxTotal').innerText = maxTotal.toFixed(2);
+
+        document.getElementById('minGrade').innerText = "និទ្ទេស " + minGradeRes;
+        document.getElementById('avgGrade').innerText = "និទ្ទេស " + avgGradeRes;
+        document.getElementById('maxGrade').innerText = "និទ្ទេស " + maxGradeRes;
+
+        document.getElementById('motivationMsg').innerHTML = getMotivationText(avgGradeRes, maxGradeRes);
+        
+        const resultBox = document.getElementById('resultBox');
+        resultBox.style.display = "block";
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    renderSubjects();
+</script>
+
+</body>
+</html>
